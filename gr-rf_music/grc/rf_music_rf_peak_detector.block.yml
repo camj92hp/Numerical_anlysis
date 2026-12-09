@@ -16,11 +16,11 @@ parameters:
 - id: fft_size
   label: FFT Size
   dtype: int
-  default: 1024
+  default: '1024'
 - id: threshold_factor
   label: Threshold Factor
   dtype: float
-  default: 5.0
+  default: '5.0'
 #- id: ...
 #  label: ...
 #  dtype: ...

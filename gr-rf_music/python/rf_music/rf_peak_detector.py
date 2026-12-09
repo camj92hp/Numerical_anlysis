@@ -17,8 +17,8 @@ class rf_peak_detector(gr.sync_block):
     def __init__(self, fft_size=1024, threshold_factor=5.0):
         gr.sync_block.__init__(self,
             name="rf_peak_detector",
-            in_sig=[<+np.float32+>, ],
-            out_sig=[<+np.float32+>, ])
+            in_sig=[(np.float32,fft_size) ],
+            out_sig=[(np.float32, fft_size)])
 
 
     def work(self, input_items, output_items):
@@ -35,5 +35,4 @@ class rf_peak_detector(gr.sync_block):
             #you go throuch each values in the frame and if is bellow the treshoold you set
             #it to 0, it means is just backgrouwnd noise.
             out[i] = np.where(frame > threshold, frame, 0.0) 
-        out[:] = in0
         return len(output_items[0])
