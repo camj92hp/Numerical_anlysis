@@ -7,7 +7,7 @@
 #
 
 
-import numpy
+import numpy as numpy
 from gnuradio import gr
 
 class rf_peak_detector(gr.sync_block):
@@ -25,5 +25,15 @@ class rf_peak_detector(gr.sync_block):
         in0 = input_items[0]
         out = output_items[0]
         # <+signal processing here+>
+        # <+signal processing here+>
+        #out[:] = in0
+        for i in range (len(in0)):
+            frame=in0[i] #pick one frames (depending of what gnu gives you)
+            noise_floor = np.meadian(frame) #pick the median of each frames
+            threshold = noise_floor*self.threshold_factor
+
+            #you go throuch each values in the frame and if is bellow the treshoold you set
+            #it to 0, it means is just backgrouwnd noise.
+            out[i] = np.where(frame > threshold, frame, 0.0) 
         out[:] = in0
         return len(output_items[0])
