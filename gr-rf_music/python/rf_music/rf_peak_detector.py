@@ -7,7 +7,7 @@
 #
 
 
-import numpy as numpy
+import numpy as np
 from gnuradio import gr
 
 class rf_peak_detector(gr.sync_block):
@@ -17,8 +17,8 @@ class rf_peak_detector(gr.sync_block):
     def __init__(self, fft_size=1024, threshold_factor=5.0):
         gr.sync_block.__init__(self,
             name="rf_peak_detector",
-            in_sig=[<+numpy.float32+>, ],
-            out_sig=[<+numpy.float32+>, ])
+            in_sig=[<+np.float32+>, ],
+            out_sig=[<+np.float32+>, ])
 
 
     def work(self, input_items, output_items):
