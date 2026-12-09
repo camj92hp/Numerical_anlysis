@@ -1,0 +1,8 @@
+**/build/
+**/.conda/
+**/__pycache__/
+*.py[cod]
+data/*.iq
+data/*.raw
+data/*.bin
+data/*.dat
