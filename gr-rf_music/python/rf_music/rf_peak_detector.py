@@ -29,7 +29,7 @@ class rf_peak_detector(gr.sync_block):
         #out[:] = in0
         for i in range (len(in0)):
             frame=in0[i] #pick one frames (depending of what gnu gives you)
-            noise_floor = np.meadian(frame) #pick the median of each frames
+            noise_floor = np.median(frame) #pick the median of each frames
             threshold = noise_floor*self.threshold_factor
 
             #you go throuch each values in the frame and if is bellow the treshoold you set
