@@ -116,9 +116,9 @@ blocks:
     comment: ''
     grid: 'False'
     gui_hint: ''
-    label1: ''
+    label1: Before RF_detector
     label10: ''
-    label2: ''
+    label2: after RF_detector
     label3: ''
     label4: ''
     label5: ''
@@ -129,7 +129,7 @@ blocks:
     legend: 'True'
     maxoutbuf: '0'
     minoutbuf: '0'
-    name: '""'
+    name: '"rf_peak_detector_test"'
     nconnections: '2'
     ref_level: '0'
     showports: 'False'
@@ -151,8 +151,8 @@ blocks:
     x_units: '""'
     y_axis_label: '"y-Axis"'
     y_units: '""'
-    ymax: '10'
-    ymin: '-140'
+    ymax: '15'
+    ymin: '0'
   states:
     bus_sink: false
     bus_source: false

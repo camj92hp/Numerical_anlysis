@@ -75,12 +75,12 @@ class rf_peak_detector_test(gr.top_block, Qt.QWidget):
             1.0,
             "x-Axis",
             "y-Axis",
-            "",
+            "rf_peak_detector_test",
             2, # Number of inputs
             None # parent
         )
         self.qtgui_vector_sink_f_0.set_update_time(0.10)
-        self.qtgui_vector_sink_f_0.set_y_axis((-140), 10)
+        self.qtgui_vector_sink_f_0.set_y_axis(0, 15)
         self.qtgui_vector_sink_f_0.enable_autoscale(False)
         self.qtgui_vector_sink_f_0.enable_grid(False)
         self.qtgui_vector_sink_f_0.set_x_axis_units("")
@@ -88,7 +88,7 @@ class rf_peak_detector_test(gr.top_block, Qt.QWidget):
         self.qtgui_vector_sink_f_0.set_ref_level(0)
 
 
-        labels = ['', '', '', '', '',
+        labels = ['Before RF_detector', 'after RF_detector', '', '', '',
             '', '', '', '', '']
         widths = [1, 1, 1, 1, 1,
             1, 1, 1, 1, 1]

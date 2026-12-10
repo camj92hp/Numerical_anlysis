@@ -18,7 +18,11 @@ class rf_peak_detector(gr.sync_block):
         gr.sync_block.__init__(self,
             name="rf_peak_detector",
             in_sig=[(np.float32,fft_size) ],
-            out_sig=[(np.float32, fft_size)])
+            out_sig=[(np.float32, fft_size)]
+        )
+        self.fft_size=fft_size
+        self.threshold_factor=threshold_factor
+            
 
 
     def work(self, input_items, output_items):
