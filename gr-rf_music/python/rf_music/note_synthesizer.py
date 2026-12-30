@@ -26,26 +26,24 @@ class note_synthesizer(gr.sync_block):
         D5 = 7
         E5 = 8
     
-    def __init__(self, freq: int):
+    def __init__(self, max_freq: float = 10**6):
         gr.sync_block.__init__(self,
             name="note_synthesizer",
             in_sig=[np.int32],
             out_sig=[np.int32])
         
-        self.freq = freq
+        self.max_freq = max_freq
 
     def work(self, input_items, output_items):
-        freq = input_items[0]
+        freq = 10000
+        # print(freq)
         
-        MAX_FREQ = 10**6
+        MAX_FREQ = self.max_freq
         bucket_size = MAX_FREQ/8
-        buckets = []
 
         for i in range(8):
-            buckets.append({"bucket_num": i, "min": i * bucket_size, "max": (i+1) * bucket_size})
-
-        for b in buckets:
-            if (freq >= b.min and freq < max):
-                return b.bucket_num
+            if (freq < (i+1) * bucket_size):
+                print(f"bucket num: {i + 1}, bucket min: {i * bucket_size}, bucket max: {(i+1) * bucket_size}")
+                return i+1
             
         return 0

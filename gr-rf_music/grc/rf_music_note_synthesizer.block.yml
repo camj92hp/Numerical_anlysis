@@ -4,7 +4,7 @@ category: '[rf_music]'
 
 templates:
   imports: from gnuradio import rf_music
-  make: rf_music.note_synthesizer(${int})
+  make: rf_music.note_synthesizer(${max_freq})
 
 #  Make one 'parameters' list entry for every parameter you want settable from the GUI.
 #     Keys include:
@@ -13,9 +13,9 @@ templates:
 #     * dtype (e.g. int, float, complex, byte, short, xxx_vector, ...)
 #     * default
 parameters:
-# - id: freq
-#   label: Frequency
-#   dtype: int
+- id: max_freq
+  label: Max Frequency
+  dtype: float
 #   default: 0
 #- id: ...
 #  label: ...
