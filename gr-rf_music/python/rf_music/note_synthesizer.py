@@ -36,7 +36,7 @@ class note_synthesizer(gr.sync_block):
 
     def work(self, input_items, output_items):
         freq = input_items[0]
-        out = output_items[0]
+        
         MAX_FREQ = 10**6
         bucket_size = MAX_FREQ/8
         buckets = []
