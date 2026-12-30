@@ -21,4 +21,5 @@ except ModuleNotFoundError:
 
 # import any pure python here
 from .rf_peak_detector import rf_peak_detector
+from .note_synthesizer import note_synthesizer
 #

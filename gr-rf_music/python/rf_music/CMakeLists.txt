@@ -20,7 +20,8 @@ add_subdirectory(bindings)
 # Install python sources
 ########################################################################
 gr_python_install(FILES __init__.py
-    rf_peak_detector.py DESTINATION ${GR_PYTHON_DIR}/gnuradio/rf_music)
+    rf_peak_detector.py
+    note_synthesizer.py DESTINATION ${GR_PYTHON_DIR}/gnuradio/rf_music)
 
 ########################################################################
 # Handle the unit tests
@@ -36,3 +37,4 @@ add_custom_target(
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}
             ${PROJECT_BINARY_DIR}/test_modules/gnuradio/rf_music/)
 GR_ADD_TEST(qa_rf_peak_detector ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_rf_peak_detector.py)
+GR_ADD_TEST(qa_note_synthesizer ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/qa_note_synthesizer.py)
