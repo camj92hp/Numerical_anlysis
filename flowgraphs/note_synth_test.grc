@@ -51,49 +51,15 @@ blocks:
     affinity: ''
     alias: ''
     comment: ''
-    const: '44100'
+    const: '8000000'
     maxoutbuf: '0'
     minoutbuf: '0'
-    type: int
+    type: float
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [48, 180.0]
-    rotation: 0
-    state: enabled
-- name: blocks_int_to_float_0
-  id: blocks_int_to_float
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    scale: '1'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [480, 180.0]
-    rotation: 0
-    state: enabled
-- name: blocks_int_to_float_0_0
-  id: blocks_int_to_float
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    scale: '1'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [248, 112.0]
+    coordinate: [72, 180.0]
     rotation: 0
     state: enabled
 - name: blocks_throttle2_0
@@ -103,21 +69,21 @@ blocks:
     alias: ''
     comment: ''
     ignoretag: 'True'
-    limit: time
-    maximum: '1'
+    limit: auto
+    maximum: '0.1'
     maxoutbuf: '0'
     minoutbuf: '0'
     samples_per_second: samp_rate
-    type: int
+    type: float
     vlen: '1'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [192, 252.0]
+    coordinate: [208, 176.0]
     rotation: 0
     state: enabled
-- name: note_output
+- name: qtgui_number_sink_0
   id: qtgui_number_sink
   parameters:
     affinity: ''
@@ -177,7 +143,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [592, 168.0]
+    coordinate: [536, 160.0]
     rotation: 0
     state: enabled
 - name: rf_music_note_synthesizer_0
@@ -193,16 +159,14 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [344, 180.0]
+    coordinate: [376, 172.0]
     rotation: 0
     state: enabled
 
 connections:
 - [analog_const_source_x_0, '0', blocks_throttle2_0, '0']
-- [blocks_int_to_float_0, '0', note_output, '0']
-- [blocks_int_to_float_0_0, '0', rf_music_note_synthesizer_0, '0']
-- [blocks_throttle2_0, '0', blocks_int_to_float_0_0, '0']
-- [rf_music_note_synthesizer_0, '0', blocks_int_to_float_0, '0']
+- [blocks_throttle2_0, '0', rf_music_note_synthesizer_0, '0']
+- [rf_music_note_synthesizer_0, '0', qtgui_number_sink_0, '0']
 
 metadata:
   file_format: 1

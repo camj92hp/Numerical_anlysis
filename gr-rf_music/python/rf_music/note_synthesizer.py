@@ -15,7 +15,7 @@ class note_synthesizer(gr.sync_block):
     """
     docstring for block note_synthesizer
     """
-
+    
     class Note(Enum):
         C4 = 1
         D4 = 2
@@ -29,21 +29,20 @@ class note_synthesizer(gr.sync_block):
     def __init__(self, max_freq: float = 10**6):
         gr.sync_block.__init__(self,
             name="note_synthesizer",
-            in_sig=[np.int32],
-            out_sig=[np.int32])
+            in_sig=[np.float32],
+            out_sig=[np.float32])
         
         self.max_freq = max_freq
 
     def work(self, input_items, output_items):
-        freq = 10000
-        # print(freq)
+        freq = input_items[0]
+        out = output_items[0]
         
         MAX_FREQ = self.max_freq
         bucket_size = MAX_FREQ/8
 
-        for i in range(8):
-            if (freq < (i+1) * bucket_size):
-                print(f"bucket num: {i + 1}, bucket min: {i * bucket_size}, bucket max: {(i+1) * bucket_size}")
-                return i+1
+        # print(f"bucket num: {i + 1}, bucket min: {i * bucket_size}, bucket max: {(i+1) * bucket_size}")
+        for j in range (len(input_items[0])):
+            out[j] = (freq[j] // bucket_size) + 1
+        return len(out)
             
-        return 0
