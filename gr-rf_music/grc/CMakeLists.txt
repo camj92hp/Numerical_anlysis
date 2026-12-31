@@ -7,4 +7,5 @@
 #
 
 install(FILES
-    rf_music_rf_peak_detector.block.yml DESTINATION share/gnuradio/grc/blocks)
+    rf_music_rf_peak_detector.block.yml
+    rf_music_note_synthesizer.block.yml DESTINATION share/gnuradio/grc/blocks)

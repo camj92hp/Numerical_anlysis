@@ -45,6 +45,18 @@ blocks:
     coordinate: [320, 16.0]
     rotation: 0
     state: enabled
+- name: max_freq
+  id: variable
+  parameters:
+    comment: ''
+    value: '10000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [432, 16.0]
+    rotation: 0
+    state: enabled
 - name: samp_rate
   id: variable
   parameters:
@@ -71,7 +83,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [776, 204.0]
+    coordinate: [840, 172.0]
     rotation: 0
     state: enabled
 - name: blocks_complex_to_mag_squared_0
@@ -87,7 +99,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [616, 252.0]
+    coordinate: [584, 228.0]
     rotation: 0
     state: enabled
 - name: blocks_stream_to_vector_0
@@ -106,6 +118,24 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [256, 204.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_to_stream_0
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: '1024'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 364.0]
     rotation: 0
     state: enabled
 - name: fft_vxx_0
@@ -129,6 +159,22 @@ blocks:
     coordinate: [416, 184.0]
     rotation: 0
     state: enabled
+- name: rf_music_note_synthesizer_0
+  id: rf_music_note_synthesizer
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    max_freq: max_freq
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [800, 276.0]
+    rotation: 0
+    state: enabled
 - name: rf_music_rf_peak_detector_0
   id: rf_music_rf_peak_detector
   parameters:
@@ -143,7 +189,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [680, 332.0]
+    coordinate: [616, 312.0]
     rotation: 0
     state: enabled
 - name: soapy_rtlsdr_source_0
@@ -167,14 +213,17 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [88, 200.0]
+    coordinate: [88, 280.0]
     rotation: 0
     state: enabled
 
 connections:
 - [blocks_complex_to_mag_squared_0, '0', rf_music_rf_peak_detector_0, '0']
 - [blocks_stream_to_vector_0, '0', fft_vxx_0, '0']
+- [blocks_vector_to_stream_0, '0', rf_music_note_synthesizer_0, '0']
 - [fft_vxx_0, '0', blocks_complex_to_mag_squared_0, '0']
+- [rf_music_note_synthesizer_0, '0', audio_sink_0, '0']
+- [rf_music_rf_peak_detector_0, '0', blocks_vector_to_stream_0, '0']
 - [soapy_rtlsdr_source_0, '0', blocks_stream_to_vector_0, '0']
 
 metadata:
